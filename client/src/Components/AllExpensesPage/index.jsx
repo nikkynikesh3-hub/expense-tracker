@@ -1,10 +1,11 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Popup from "reactjs-popup";
 import { MdArrowBack, MdOutlineDelete } from "react-icons/md";
 import ExpensesContext from "../../ExpensesContext";
 import EditExpensePopup from "../EditExpensePopup";
 import Navbar from "../Navbar";
+import DeleteToast from "../DeleteToast";
 import api from "../../api";
 import "./index.css";
 
@@ -24,7 +25,7 @@ const getAgeInDays = (date) =>
   (Date.now() - new Date(date).getTime()) / DAY_IN_MS;
 
 // "2026-10-25T00:00:00.000Z" -> "2026-10"
-const getMonthKey = (date) => date.slice(0, 7);
+const getMonthKey = (date) => (date ? String(date).slice(0, 7) : "");
 
 // "2026-10" -> "October 2026"
 const getMonthLabel = (monthKey) =>
@@ -58,6 +59,22 @@ const AllExpensesPage = () => {
   const [idsToDelete, setIdsToDelete] = useState([]);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
+  const [deleteNotice, setDeleteNotice] = useState(null);
+  const noticeTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
+    };
+  }, []);
+
+  const showDeleteNotice = (text) => {
+    if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
+    setDeleteNotice({ id: Date.now(), text });
+    noticeTimerRef.current = setTimeout(() => {
+      setDeleteNotice(null);
+    }, 2800);
+  };
 
   // ---------- Work out what to show ----------
   // Months that exist in the data, newest first (for the month dropdown)
@@ -145,6 +162,14 @@ const AllExpensesPage = () => {
     setDeleting(true);
     setDeleteError("");
 
+    const deletedLabel =
+      idsToDelete.length === 1
+        ? `${
+            expensesList.find((e) => e._id === idsToDelete[0])?.title ||
+            "Expense"
+          } deleted`
+        : `${idsToDelete.length} expenses deleted`;
+
     try {
       // DELETE needs its body inside "data" in axios
       await api.delete("/expenses", { data: { ids: idsToDelete } });
@@ -153,6 +178,7 @@ const AllExpensesPage = () => {
       setIdsToDelete([]); // close the popup
       setSelectedIds([]); // clear the ticks
       setIsSelecting(false); // back to normal mode
+      showDeleteNotice(deletedLabel);
     } catch (error) {
       setDeleteError(
         error.response?.data?.message || "Could not delete. Try again.",
@@ -164,6 +190,9 @@ const AllExpensesPage = () => {
 
   return (
     <main className="all-main-bg">
+      <Navbar />
+      <DeleteToast notice={deleteNotice} />
+
       <div className="all-container">
         {/* ----- Header: changes with the mode ----- */}
         <div className="all-header">
@@ -275,7 +304,12 @@ const AllExpensesPage = () => {
                 {/* Edit and delete icons only in normal mode */}
                 {!isSelecting && (
                   <>
-                    <EditExpensePopup expense={expense} />
+                    <EditExpensePopup
+                      expense={expense}
+                      onUpdated={(title) =>
+                        showDeleteNotice(`${title} changes updated`)
+                      }
+                    />
                     <button
                       type="button"
                       className="all-icon-btn all-delete"
@@ -364,8 +398,6 @@ const AllExpensesPage = () => {
           </div>
         </div>
       </Popup>
-
-      <Navbar />
     </main>
   );
 };

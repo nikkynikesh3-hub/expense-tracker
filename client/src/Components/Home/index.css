@@ -1,19 +1,32 @@
 .home-main-bg {
   min-height: 100vh;
-  max-height: 130vh;
   background-color: #f5f7fa;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
+  padding-bottom: 84px;
+  box-sizing: border-box;
 }
 
 .hm-sub-main-contaier {
   background-color: transparent;
-  width: 90%;
-  margin: 5px;
-  min-height: 560px;
-  max-height: 650px;
+  width: 92%;
+  max-width: 520px;
+  margin: 8px auto 0;
   padding: 5px;
+  box-sizing: border-box;
+}
+
+.hm-content-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hm-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .hm-title-lgtbtn-card {
@@ -56,10 +69,11 @@
 /* ===== The white card ===== */
 .total-card {
   background-color: #ffffff;
+  border: 1px solid #eef0f3;
   border-radius: 12px;
-  padding: 12px 14px;
-  margin-bottom: 12px;
+  padding: 16px 18px;
   font-family: "Inter", sans-serif;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
 }
 
 /* Small grey text on top */
@@ -87,11 +101,11 @@
 /* ===== The white card ===== */
 .add-expense-card {
   background-color: #ffffff;
+  border: 1px solid #eef0f3;
   border-radius: 12px;
-  padding: 14px;
-  margin-bottom: 12px;
+  padding: 16px 18px;
   font-family: "Inter", sans-serif;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
 }
 
 .add-expense-title {
@@ -158,7 +172,7 @@
   font-weight: 600;
   font-family: inherit;
   color: #ffffff;
-  background-color: #55a95a;
+  background-color: #2e7d32;
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -166,29 +180,41 @@
 }
 
 .add-button:hover {
-  background-color: #4a9a4f;
+  background-color: #256628;
+}
+
+.error-msg {
+  color: #dc2626;
+  font-size: 12px;
+  margin: 0 0 10px;
 }
 
 /* ===== Section heading ===== */
 .recent-section {
   font-family: "Inter", sans-serif;
-  overflow-y: auto;
 }
 
 .recent-heading {
   font-size: 15px;
   font-weight: 700;
   color: #111827;
-  margin: 4px 0 8px;
+  margin: 0 0 8px;
 }
 
 /* ===== The white card that holds all rows ===== */
 .recent-card {
-  list-style: none; /* remove the bullet points */
-  margin: 0 0 12px;
-  padding: 2px 14px;
+  margin: 0;
+  padding: 16px 18px 6px;
   background-color: #ffffff;
+  border: 1px solid #eef0f3;
   border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 /* ===== One expense row ===== */
@@ -289,6 +315,112 @@
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+}
+
+.add-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== Tablet & Desktop Two-Column Layout ===== */
+@media (min-width: 768px) {
+  .home-main-bg {
+    padding-bottom: 40px;
+  }
+
+  .hm-title-lgtbtn-card {
+    display: none;
+  }
+
+  .hm-sub-main-contaier {
+    max-width: 980px;
+    width: 92%;
+    margin: 28px auto 0;
+    padding: 0;
+  }
+
+  .hm-content-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 350px) 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .hm-left-col {
+    gap: 16px;
+  }
+
+  .recent-card {
+    padding: 18px 22px 8px;
+  }
+}
+
+/* ===== Delete confirm popup ===== */
+.hm-confirm-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 18px;
+  font-family: "Inter", sans-serif;
+  box-sizing: border-box;
+}
+
+.hm-confirm-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  word-break: break-word;
+}
+
+.hm-confirm-text {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #374151;
+}
+
+.hm-confirm-error {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #dc2626;
+}
+
+.hm-confirm-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.hm-confirm-cancel,
+.hm-confirm-delete {
+  flex: 1;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.hm-confirm-cancel {
+  color: #111827;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+}
+
+.hm-confirm-delete {
+  color: #ffffff;
+  background-color: #dc2626;
+  border: none;
+}
+
+.hm-confirm-delete:hover {
+  background-color: #b91c1c;
+}
+
+.hm-confirm-cancel:disabled,
+.hm-confirm-delete:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* The last expense row does not need a line under it before the link row.

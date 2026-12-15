@@ -1,25 +1,48 @@
 import { Link, useLocation } from "react-router-dom";
-import { AiOutlineHome } from "react-icons/ai";
-import { BsFileBarGraph } from "react-icons/bs";
+import { AiOutlineHome, AiFillHome } from "react-icons/ai";
+import { BsFileBarGraph, BsFileBarGraphFill } from "react-icons/bs";
+import LogoutPopup from "../LogoutPopup";
 
 import "./index.css";
 
 const Navbar = () => {
   const location = useLocation();
-  console.log(location);
-  const highlightHome = location.pathname === "/" ? "active-link" : "";
-  const highlightReports =
-    location.pathname === "/reports" ? "active-link" : "";
+  const isHome = location.pathname === "/";
+  const isReports = location.pathname === "/reports";
+
   return (
-    <nav className="nav-container fixed bottom-0 left-0 w-full z-50 bg-white">
-      <Link className={`nav-link ${highlightHome}`} to="/">
-        <AiOutlineHome className="nav-icon" />
-        <p className="nav-link-text">Home</p>
-      </Link>
-      <Link className={`nav-link ${highlightReports}`} to="/reports">
-        <BsFileBarGraph className="nav-icon" />
-        <p className="nav-link-text">Reports</p>
-      </Link>
+    <nav className="nav-container">
+      <div className="nav-inner">
+        <Link to="/" className="nav-brand">
+          Expense<span className="nav-brand-span">Tracker</span>
+        </Link>
+
+        <div className="nav-links">
+          <Link className={`nav-link ${isHome ? "active-link" : ""}`} to="/">
+            {isHome ? (
+              <AiFillHome className="nav-icon" />
+            ) : (
+              <AiOutlineHome className="nav-icon" />
+            )}
+            <p className="nav-link-text">Home</p>
+          </Link>
+          <Link
+            className={`nav-link ${isReports ? "active-link" : ""}`}
+            to="/reports"
+          >
+            {isReports ? (
+              <BsFileBarGraphFill className="nav-icon" />
+            ) : (
+              <BsFileBarGraph className="nav-icon" />
+            )}
+            <p className="nav-link-text">Reports</p>
+          </Link>
+        </div>
+
+        <div className="nav-logout-wrap">
+          <LogoutPopup triggerClassName="nav-logout-btn" triggerLabel="Log Out" />
+        </div>
+      </div>
     </nav>
   );
 };

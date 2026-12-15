@@ -25,28 +25,39 @@ const EDITABLE_FIELDS = ["title", "amount", "category", "date"];
 // ------------------------------------------
 router.post("/", async (req, res) => {
   try {
-    const { title, amount, category, date } = req.body;
+    const { title, amount, category, date } = req.body || {};
 
-    if (!title || !amount) {
+    if (
+      typeof title !== "string" ||
+      !title.trim() ||
+      amount === undefined ||
+      amount === null ||
+      amount === ""
+    ) {
       return res.status(400).json({ message: "Title and amount are required" });
+    }
+
+    const numericAmount = Number(amount);
+    if (Number.isNaN(numericAmount) || numericAmount < 0.01) {
+      return res.status(400).json({ message: "Amount must be at least 0.01" });
     }
 
     // req.userId was set by the guard, so the expense belongs to this user
     const expense = await Expense.create({
       user: req.userId,
-      title,
-      amount,
+      title: title.trim(),
+      amount: numericAmount,
       category,
-      date,
+      date: date || undefined,
     });
 
     res.status(201).json(expense);
   } catch (error) {
     // Schema rules broken (wrong category, amount below 0.01, and so on)
-    if (error.name === "ValidationError") {
+    if (error.name === "ValidationError" || error.name === "CastError") {
       return res.status(400).json({ message: error.message });
     }
-    console.log("Add expense error:", error.message);
+    console.error("Add expense error:", error.message);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -62,7 +73,7 @@ router.get("/", async (req, res) => {
     });
     res.json(expenses);
   } catch (error) {
-    console.log("List expenses error:", error.message);
+    console.error("List expenses error:", error.message);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -80,12 +91,38 @@ router.put("/:id", async (req, res) => {
     }
 
     // Collect only the allowed fields that were actually sent
+    const body = req.body || {};
     const updates = {};
     EDITABLE_FIELDS.forEach((field) => {
-      if (req.body[field] !== undefined) {
-        updates[field] = req.body[field];
+      if (body[field] !== undefined) {
+        updates[field] = body[field];
       }
     });
+
+    if (updates.title !== undefined) {
+      if (typeof updates.title !== "string" || !updates.title.trim()) {
+        return res.status(400).json({ message: "Title is required" });
+      }
+      updates.title = updates.title.trim();
+    }
+
+    if (updates.amount !== undefined) {
+      const numericAmount = Number(updates.amount);
+      if (Number.isNaN(numericAmount) || numericAmount < 0.01) {
+        return res
+          .status(400)
+          .json({ message: "Amount must be at least 0.01" });
+      }
+      updates.amount = numericAmount;
+    }
+
+    if (updates.date === "") {
+      return res.status(400).json({ message: "Date is required" });
+    }
+
+    if (Object.keys(updates).length === 0) {
+      return res.status(400).json({ message: "No valid fields to update" });
+    }
 
     // Match the id AND the owner, so users cannot edit other people's expenses
     const expense = await Expense.findOneAndUpdate(
@@ -100,10 +137,10 @@ router.put("/:id", async (req, res) => {
 
     res.json(expense);
   } catch (error) {
-    if (error.name === "ValidationError") {
+    if (error.name === "ValidationError" || error.name === "CastError") {
       return res.status(400).json({ message: error.message });
     }
-    console.log("Edit expense error:", error.message);
+    console.error("Edit expense error:", error.message);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -131,7 +168,7 @@ router.delete("/:id", async (req, res) => {
 
     res.json({ message: "Expense deleted" });
   } catch (error) {
-    console.log("Delete expense error:", error.message);
+    console.error("Delete expense error:", error.message);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -143,7 +180,7 @@ router.delete("/:id", async (req, res) => {
 // ------------------------------------------
 router.delete("/", async (req, res) => {
   try {
-    const { ids } = req.body;
+    const { ids } = req.body || {};
 
     // Check 1: we need a list with at least one id
     if (!Array.isArray(ids) || ids.length === 0) {
@@ -167,7 +204,7 @@ router.delete("/", async (req, res) => {
       deletedCount: result.deletedCount,
     });
   } catch (error) {
-    console.log("Bulk delete error:", error.message);
+    console.error("Bulk delete error:", error.message);
     res.status(500).json({ message: "Server error" });
   }
 });

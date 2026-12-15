@@ -1,0 +1,74 @@
+.logout-confirm-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 18px;
+  font-family: "Inter", sans-serif;
+  box-sizing: border-box;
+}
+
+.logout-confirm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.logout-confirm-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.logout-close-btn {
+  display: flex;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 22px;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.logout-close-btn:hover {
+  color: #111827;
+}
+
+.logout-confirm-text {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #374151;
+}
+
+.logout-confirm-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.logout-cancel-btn,
+.logout-confirm-btn {
+  flex: 1;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.logout-cancel-btn {
+  color: #111827;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+}
+
+.logout-confirm-btn {
+  color: #ffffff;
+  background-color: #dc2626;
+  border: none;
+}
+
+.logout-confirm-btn:hover {
+  background-color: #b91c1c;
+}

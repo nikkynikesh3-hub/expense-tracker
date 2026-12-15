@@ -1,13 +1,13 @@
 import { useState, useContext } from "react";
-import { useNavigate } from "react-router-dom";
 import { MdChevronLeft, MdChevronRight } from "react-icons/md";
 import ExpensesContext from "../../ExpensesContext";
 import Navbar from "../Navbar";
+import LogoutPopup from "../LogoutPopup";
 import "./index.css";
 
 // ---------- Small helpers ----------
 // "2026-10-25T00:00:00.000Z" -> "2026-10"
-const getMonthKey = (date) => date.slice(0, 7);
+const getMonthKey = (date) => (date ? String(date).slice(0, 7) : "");
 
 // "2026-10" -> "October 2026"
 const getMonthLabel = (monthKey) =>
@@ -21,16 +21,10 @@ const getMonthLabel = (monthKey) =>
 const formatMoney = (amount) => `₹${amount.toLocaleString("en-IN")}`;
 
 const ReportsPage = () => {
-  const navigate = useNavigate();
   const { expensesList = [] } = useContext(ExpensesContext);
 
   // The month the user picked with the arrows ("" means: use the newest month)
   const [pickedMonth, setPickedMonth] = useState("");
-
-  const onLogOut = () => {
-    localStorage.removeItem("token");
-    navigate("/login");
-  };
 
   // ---------- Step 1: which months have expenses? (newest first) ----------
   const monthOptions = [
@@ -74,13 +68,13 @@ const ReportsPage = () => {
 
   return (
     <main className="rep-main-bg">
+      <Navbar />
+
       <div className="rep-container">
         {/* ----- Header ----- */}
         <div className="rep-header">
           <h1 className="rep-title">Reports</h1>
-          <button type="button" className="rep-logout-btn" onClick={onLogOut}>
-            Logout
-          </button>
+          <LogoutPopup triggerClassName="rep-logout-btn" triggerLabel="Logout" />
         </div>
 
         {/* ----- Nothing to show yet ----- */}
@@ -155,8 +149,6 @@ const ReportsPage = () => {
           </>
         )}
       </div>
-
-      <Navbar />
     </main>
   );
 };

@@ -7,10 +7,11 @@ import "./index.css";
 
 // Turns the date from the backend (2026-10-25T00:00:00.000Z)
 // into the text the date input needs (2026-10-25)
-const toInputDate = (date) => (date ? date.slice(0, 10) : "");
+const toInputDate = (date) =>
+  typeof date === "string" ? date.slice(0, 10) : "";
 
-// Receives the clicked expense as a prop: <EditExpensePopup expense={expense} />
-const EditExpensePopup = ({ expense }) => {
+// Receives the clicked expense as a prop: <EditExpensePopup expense={expense} onUpdated={...} />
+const EditExpensePopup = ({ expense, onUpdated }) => {
   const { getAllExpenses } = useContext(ExpensesContext);
 
   // The values shown in the inputs, started from the clicked expense
@@ -49,8 +50,13 @@ const EditExpensePopup = ({ expense }) => {
       setError("Title is required");
       return;
     }
-    if (!form.amount || Number(form.amount) <= 0) {
-      setError("Amount must be more than 0");
+    const numericAmount = Number(form.amount);
+    if (!form.amount || Number.isNaN(numericAmount) || numericAmount < 0.01) {
+      setError("Amount must be at least 0.01");
+      return;
+    }
+    if (!form.date) {
+      setError("Date is required");
       return;
     }
 
@@ -58,9 +64,10 @@ const EditExpensePopup = ({ expense }) => {
     setLoading(true);
 
     try {
+      const updatedTitle = form.title.trim();
       // Send the changes to the backend (the token is added by api.js)
       await api.put(`/expenses/${expense._id}`, {
-        title: form.title.trim(),
+        title: updatedTitle,
         amount: Number(form.amount),
         category: form.category,
         date: form.date,
@@ -68,6 +75,7 @@ const EditExpensePopup = ({ expense }) => {
 
       await getAllExpenses(); // reload the list, so the new values show
       close(); // close the popup
+      if (onUpdated) onUpdated(updatedTitle);
     } catch (err) {
       // Show the friendly message from the backend, if there is one
       setError(

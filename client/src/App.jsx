@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import RegisterPage from "./Components/RegisterPage";
 import LoginPage from "./Components/LoginPage";
@@ -11,20 +11,19 @@ import api from "./api";
 // Only logged-in users (with a token) can open the dashboard
 function ProtectedRoute({ children }) {
   const token = localStorage.getItem("token");
-  return token ? children : <Navigate to="/login" />;
+  return token ? children : <Navigate to="/login" replace />;
 }
 
 const App = () => {
-  const [expensesList, handleExpenses] = useState([]);
+  const [expensesList, setExpensesList] = useState([]);
 
-  useEffect(() => {
-    getAllExpenses();
-  }, []);
+  const getAllExpenses = useCallback(async () => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
 
-  const getAllExpenses = async () => {
     try {
       const response = await api.get("/expenses");
-      console.log("API RESPONSE", response.data);
+
       const dataExpenses = response.data.map((each) => ({
         _id: each._id,
         title: each.title,
@@ -32,27 +31,53 @@ const App = () => {
         amount: each.amount,
         date: each.date,
       }));
-      console.log("Mapped expenses", dataExpenses);
-      console.log("Context Expenses", expensesList);
-      handleExpenses(dataExpenses);
-    } catch (e) {
-      console.log("Error Occured", e.message);
+      setExpensesList(dataExpenses);
+    } catch {
+      // Auth/network errors are handled by the interceptor or page state
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    let ignore = false;
+    const token = localStorage.getItem("token");
+    if (!token) return;
+
+    api
+      .get("/expenses")
+      .then((response) => {
+        if (ignore) return;
+        const dataExpenses = response.data.map((each) => ({
+          _id: each._id,
+          title: each.title,
+          category: each.category,
+          amount: each.amount,
+          date: each.date,
+        }));
+        setExpensesList(dataExpenses);
+      })
+      .catch(() => {});
+
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   const handleNewExpense = (newExpense) => {
-    handleExpenses((prev) => [...prev, newExpense]);
+    setExpensesList((prev) => [...prev, newExpense]);
   };
 
   const handleDeleteExpense = async (id) => {
     try {
-      const response = await api.delete(`/expenses/${id}`);
-      console.log(response);
-      getAllExpenses();
-    } catch (e) {
-      console.log(e.message);
+      await api.delete(`/expenses/${id}`);
+      await getAllExpenses();
+    } catch {
+      // Request failure handled safely without breaking the UI
     }
   };
+
+  const clearExpenses = useCallback(() => {
+    setExpensesList([]);
+  }, []);
 
   return (
     <ExpensesContext.Provider
@@ -61,6 +86,7 @@ const App = () => {
         handleNewExpense,
         handleDeleteExpense,
         getAllExpenses,
+        clearExpenses,
       }}
     >
       <Routes>
@@ -90,6 +116,7 @@ const App = () => {
             </ProtectedRoute>
           }
         />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </ExpensesContext.Provider>
   );

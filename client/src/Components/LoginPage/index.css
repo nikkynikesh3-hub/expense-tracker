@@ -154,3 +154,10 @@
   font-size: 14px;
   margin: 4px 0 8px;
 }
+
+.login-success {
+  color: #15803d;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 4px 0 8px;
+}

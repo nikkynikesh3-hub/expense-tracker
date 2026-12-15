@@ -18,11 +18,13 @@ function protect(req, res, next) {
 
   // 3. Take the token part (the text after "Bearer ")
   const token = authHeader.split(" ")[1];
+  if (!token) {
+    return res.status(401).json({ message: "Not logged in" });
+  }
 
   try {
     // 4. Check the token is real and not expired
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    console.log(decoded)
 
     // 5. Remember who the user is, so routes can use req.userId
     req.userId = decoded.id;

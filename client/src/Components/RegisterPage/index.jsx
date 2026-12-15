@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaRegUser } from "react-icons/fa";
 import { MdOutlineEmail } from "react-icons/md";
 import { RiLockPasswordLine } from "react-icons/ri";
+import api from "../../api";
 import "./index.css";
 
 const RegisterPage = () => {
@@ -48,33 +49,17 @@ const RegisterPage = () => {
     setError("");
     setLoading(true);
 
-    const options = {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: form.username,
-        email: form.email,
-        password: form.password,
-      }),
-    };
-
     try {
-      const response = await fetch(
-        "http://localhost:5000/api/auth/register",
-        options,
-      );
-
-      const data = await response.json();
-
-      if (response.ok) {
-        navigate("/login");
-      } else {
-        // 400 and 500 replies do not throw an error in fetch, so we check ourselves
-        setError(data.message || "Something went wrong. Try again.");
-      }
+      await api.post("/auth/register", {
+        name: form.username.trim(),
+        email: form.email.trim(),
+        password: form.password,
+      });
+      navigate("/login");
     } catch (err) {
-      // Only happens when the server cannot be reached at all
-      setError(`Cannot reach the server. Try again errorMsg:${err.message}`);
+      setError(
+        err.response?.data?.message || "Something went wrong. Try again.",
+      );
     } finally {
       setLoading(false);
     }
@@ -168,8 +153,8 @@ const RegisterPage = () => {
           </div>
         </div>
         {error && <p className="reg-error">{error}</p>}
-        <button type="submit" className="reg-button">
-          {loading ? "Registering" : "Register"}
+        <button type="submit" className="reg-button" disabled={loading}>
+          {loading ? "Registering..." : "Register"}
         </button>
         <p className="reg-login-text">
           Already have an account?{" "}

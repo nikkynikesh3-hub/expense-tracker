@@ -1,15 +1,19 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { MdOutlineEmail } from "react-icons/md";
 import { RiLockPasswordLine } from "react-icons/ri";
+import ExpensesContext from "../../ExpensesContext";
+import ChangePasswordPopup from "../ChangePasswordPopup";
 import api from "../../api";
 
 import "./index.css";
 
 const LoginPage = () => {
   const navigate = useNavigate();
+  const { getAllExpenses } = useContext(ExpensesContext);
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
+  const [passwordSuccess, setPasswordSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
   const onEnterForm = (e) =>
@@ -27,12 +31,13 @@ const LoginPage = () => {
     }
 
     setError("");
+    setPasswordSuccess("");
     setLoading(true);
 
     try {
       const res = await api.post("/auth/login", form);
-      console.log(res);
       localStorage.setItem("token", res.data.token);
+      await getAllExpenses();
       navigate("/");
     } catch (err) {
       setError(
@@ -98,14 +103,27 @@ const LoginPage = () => {
             </div>
           </div>
           {error && <p className="login-error">{error}</p>}
-          <button type="submit" className="login-button">
-            {loading ? "Loging..." : "Login"}
+          {passwordSuccess && (
+            <p className="login-success">{passwordSuccess}</p>
+          )}
+          <button type="submit" className="login-button" disabled={loading}>
+            {loading ? "Logging in..." : "Login"}
           </button>
           <p className="login-reg-text">
             Don't have an account?{" "}
             <Link to="/register" className="login-reg-link">
               Register
             </Link>
+          </p>
+          <p className="login-reg-text">
+            Want to update your password?{" "}
+            <ChangePasswordPopup
+              defaultEmail={form.email}
+              onSuccess={(message) => {
+                setError("");
+                setPasswordSuccess(message);
+              }}
+            />
           </p>
         </form>
       </div>

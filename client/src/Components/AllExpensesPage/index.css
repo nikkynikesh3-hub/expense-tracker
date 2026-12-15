@@ -3,13 +3,14 @@
   min-height: 100vh;
   background-color: #f5f7fa;
   font-family: "Inter", sans-serif;
-  padding: 16px 16px 90px; /* bottom space so the fixed Navbar does not cover the list */
   box-sizing: border-box;
 }
 
 .all-container {
-  max-width: 480px;
+  max-width: 512px;
   margin: 0 auto;
+  padding: 16px 16px 90px; /* bottom space so the fixed Navbar does not cover the list */
+  box-sizing: border-box;
 }
 
 /* ===== Header ===== */
@@ -325,4 +326,11 @@
 .all-confirm-delete-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+@media (min-width: 768px) {
+  .all-container {
+    max-width: 640px;
+    padding: 28px 24px 40px;
+  }
 }

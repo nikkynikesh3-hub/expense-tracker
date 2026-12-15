@@ -20,10 +20,17 @@ const TOKEN_VALID_FOR = "7d"; // the user stays logged in for 7 days
 // ------------------------------------------
 router.post("/register", async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password } = req.body || {};
 
     // Check 1: every field must be filled in
-    if (!name || !email || !password) {
+    if (
+      typeof name !== "string" ||
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !name.trim() ||
+      !email.trim() ||
+      !password
+    ) {
       return res.status(400).json({ message: "All fields are required" });
     }
 
@@ -47,7 +54,7 @@ router.post("/register", async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const newUser = await User.create({
-      name,
+      name: name.trim(),
       email: cleanEmail,
       password: hashedPassword,
     });
@@ -58,7 +65,10 @@ router.post("/register", async (req, res) => {
       user: { id: newUser._id, name: newUser.name, email: newUser.email },
     });
   } catch (error) {
-    console.log("Register error:", error.message);
+    if (error.code === 11000) {
+      return res.status(400).json({ message: "Email already registered" });
+    }
+    console.error("Register error:", error.message);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -70,10 +80,15 @@ router.post("/register", async (req, res) => {
 // ------------------------------------------
 router.post("/login", async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
 
     // Check 1: both fields must be filled in
-    if (!email || !password) {
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !email.trim() ||
+      !password
+    ) {
       return res.status(400).json({ message: "Email and password are required" });
     }
 
@@ -105,7 +120,68 @@ router.post("/login", async (req, res) => {
       user: { id: user._id, name: user.name, email: user.email },
     });
   } catch (error) {
-    console.log("Login error:", error.message);
+    console.error("Login error:", error.message);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// ------------------------------------------
+// PUT /api/auth/change-password
+// Verifies email and currentPassword, then updates to newPassword
+// ------------------------------------------
+router.put("/change-password", async (req, res) => {
+  try {
+    const { email, currentPassword, newPassword } = req.body || {};
+
+    if (
+      typeof email !== "string" ||
+      typeof currentPassword !== "string" ||
+      typeof newPassword !== "string" ||
+      !email.trim() ||
+      !currentPassword ||
+      !newPassword
+    ) {
+      return res.status(400).json({
+        message: "Email, current password, and new password are required",
+      });
+    }
+
+    if (newPassword.length < MIN_PASSWORD_LENGTH) {
+      return res.status(400).json({
+        message: `New password must be at least ${MIN_PASSWORD_LENGTH} characters`,
+      });
+    }
+
+    if (currentPassword === newPassword) {
+      return res.status(400).json({
+        message: "New password must be different from current password",
+      });
+    }
+
+    const cleanEmail = email.trim().toLowerCase();
+    const user = await User.findOne({ email: cleanEmail });
+    if (!user) {
+      return res
+        .status(400)
+        .json({ message: "Invalid email or current password" });
+    }
+
+    const passwordIsCorrect = await bcrypt.compare(
+      currentPassword,
+      user.password,
+    );
+    if (!passwordIsCorrect) {
+      return res
+        .status(400)
+        .json({ message: "Invalid email or current password" });
+    }
+
+    user.password = await bcrypt.hash(newPassword, 10);
+    await user.save();
+
+    res.status(200).json({ message: "Password changed successfully" });
+  } catch (error) {
+    console.error("Change password error:", error.message);
     res.status(500).json({ message: "Server error" });
   }
 });

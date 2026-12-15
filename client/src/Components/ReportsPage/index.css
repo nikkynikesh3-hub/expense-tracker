@@ -3,13 +3,14 @@
   min-height: 100vh;
   background-color: #f5f7fa;
   font-family: "Inter", sans-serif;
-  padding: 16px 16px 90px; /* bottom space so the fixed Navbar does not cover the cards */
   box-sizing: border-box;
 }
 
 .rep-container {
-  max-width: 480px;
+  max-width: 512px;
   margin: 0 auto;
+  padding: 16px 16px 90px; /* bottom space so the fixed Navbar does not cover the cards */
+  box-sizing: border-box;
 }
 
 /* ===== Header ===== */
@@ -163,4 +164,15 @@
 }
 .rep-cat-other {
   background-color: #9ca3af;
+}
+
+@media (min-width: 768px) {
+  .rep-container {
+    max-width: 620px;
+    padding: 28px 24px 40px;
+  }
+
+  .rep-logout-btn {
+    display: none;
+  }
 }
