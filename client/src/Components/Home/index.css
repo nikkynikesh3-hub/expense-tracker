@@ -168,3 +168,128 @@
 .add-button:hover {
   background-color: #4a9a4f;
 }
+
+/* ===== Section heading ===== */
+.recent-section {
+  font-family: "Inter", sans-serif;
+  overflow-y: auto;
+}
+
+.recent-heading {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin: 4px 0 8px;
+}
+
+/* ===== The white card that holds all rows ===== */
+.recent-card {
+  list-style: none; /* remove the bullet points */
+  margin: 0 0 12px;
+  padding: 2px 14px;
+  background-color: #ffffff;
+  border-radius: 12px;
+}
+
+/* ===== One expense row ===== */
+.recent-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eef0f3;
+}
+
+/* Title and category take the free space, so the amount and icons sit on the right */
+.recent-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.recent-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.recent-meta {
+  display: flex;
+  align-items: center;
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.recent-amount {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* ===== Small coloured dot before the category ===== */
+.cat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  display: inline-block;
+}
+
+.cat-food {
+  background-color: #2e7d32;
+}
+.cat-travel {
+  background-color: #2f80ed;
+}
+.cat-bills {
+  background-color: #f2994a;
+}
+.cat-shopping {
+  background-color: #9b51e0;
+}
+.cat-health {
+  background-color: #eb5757;
+}
+.cat-other {
+  background-color: #9ca3af;
+}
+
+/* ===== Edit and delete icon buttons ===== */
+.recent-icon-btn {
+  background: none;
+  border: none;
+  padding: 2px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.recent-edit {
+  color: #2f80ed;
+}
+.recent-delete {
+  color: #dc2626;
+}
+
+.recent-icon-btn:hover {
+  opacity: 0.7;
+}
+
+/* ===== "View all expenses" row ===== */
+.recent-view-all-row {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.recent-view-all {
+  color: #2e7d32;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* The last expense row does not need a line under it before the link row.
+   The link row is the last item, so no extra rule is needed. */

@@ -1,0 +1,127 @@
+/* ===== The white card inside the popup ===== */
+.edit-card {
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 16px;
+  font-family: "Inter", sans-serif;
+}
+
+/* ===== Top bar ===== */
+.edit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.edit-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.edit-close-btn {
+  display: flex;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 22px;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.edit-close-btn:hover {
+  color: #111827;
+}
+
+/* ===== One label + one input ===== */
+.edit-field {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0; /* stops the field from overflowing in a row */
+  margin-bottom: 10px;
+}
+
+.edit-row {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-label {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+/* ===== Inputs and dropdown ===== */
+.edit-input,
+.edit-select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  font-size: 13px;
+  font-family: inherit; /* copy the page font */
+  color: #111827;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.edit-input:focus,
+.edit-select:focus {
+  border-color: #2e7d32;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+}
+
+/* Use this class on an input when it has a mistake */
+.edit-input-bad {
+  border-color: #dc2626;
+}
+
+.edit-error {
+  color: #dc2626;
+  font-size: 12px;
+  margin: 0 0 10px;
+}
+
+/* ===== Buttons ===== */
+.edit-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.edit-cancel-btn,
+.edit-save-btn {
+  flex: 1;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.edit-cancel-btn {
+  color: #111827;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+}
+
+.edit-save-btn {
+  color: #ffffff;
+  background-color: #55a95a;
+  border: none;
+  transition: background-color 0.2s;
+}
+
+.edit-save-btn:hover {
+  background-color: #4a9a4f;
+}

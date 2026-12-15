@@ -1,0 +1,328 @@
+/* ===== Page ===== */
+.all-main-bg {
+  min-height: 100vh;
+  background-color: #f5f7fa;
+  font-family: "Inter", sans-serif;
+  padding: 16px 16px 90px; /* bottom space so the fixed Navbar does not cover the list */
+  box-sizing: border-box;
+}
+
+.all-container {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ===== Header ===== */
+.all-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.all-title {
+  flex: 1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.all-title-center {
+  text-align: center;
+}
+
+.all-header-space {
+  width: 64px; /* keeps the title centered while the right side is empty */
+}
+
+.all-back-btn {
+  display: flex;
+  font-size: 22px;
+  color: #111827;
+  text-decoration: none;
+}
+
+.all-ghost-btn {
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #111827;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.all-ghost-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== Filters ===== */
+.all-filter-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.all-select {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #111827;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+}
+
+.all-select:focus {
+  border-color: #2e7d32;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+}
+
+.all-chips {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  overflow-x: auto; /* chips scroll sideways on a small screen */
+}
+
+.all-chip {
+  flex: none;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-family: inherit;
+  color: #374151;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.all-chip-on {
+  color: #1b5e20;
+  font-weight: 600;
+  background-color: #e8f5e9;
+  border-color: #2e7d32;
+}
+
+/* ===== List card and rows ===== */
+.all-card {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 2px 14px;
+  background-color: #ffffff;
+  border-radius: 12px;
+}
+
+.all-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.all-row:last-child {
+  border-bottom: none;
+}
+
+.all-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.all-row-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.all-row-meta {
+  display: flex;
+  align-items: center;
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.all-amount {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.all-empty {
+  text-align: center;
+  color: #6b7280;
+  padding: 30px 0;
+}
+
+/* Coloured dot before the category */
+.all-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  display: inline-block;
+}
+
+.all-cat-food {
+  background-color: #2e7d32;
+}
+.all-cat-travel {
+  background-color: #2f80ed;
+}
+.all-cat-bills {
+  background-color: #f2994a;
+}
+.all-cat-shopping {
+  background-color: #9b51e0;
+}
+.all-cat-health {
+  background-color: #eb5757;
+}
+.all-cat-other {
+  background-color: #9ca3af;
+}
+
+/* ===== Icon buttons ===== */
+.all-icon-btn {
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  font-size: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.all-delete {
+  color: #dc2626;
+}
+
+.all-icon-btn:hover {
+  opacity: 0.7;
+}
+
+/* The edit icon comes from EditExpensePopup, which uses these two class names.
+   They are repeated here so this page never depends on the Home page CSS. */
+.recent-icon-btn {
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  font-size: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.recent-edit {
+  color: #2f80ed;
+}
+
+/* ===== Checkboxes (select mode) ===== */
+.all-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: #2e7d32; /* green tick */
+  cursor: pointer;
+  flex: none;
+}
+
+.all-select-all {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #374151;
+}
+
+/* ===== Red delete button ===== */
+.all-delete-btn {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #ffffff;
+  background-color: #dc2626;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.all-delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== Confirm popup ===== */
+.all-confirm-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 18px;
+  font-family: "Inter", sans-serif;
+}
+
+.all-confirm-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.all-confirm-text {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #374151;
+}
+
+.all-error {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #dc2626;
+}
+
+.all-confirm-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.all-cancel-btn,
+.all-confirm-delete-btn {
+  flex: 1;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.all-cancel-btn {
+  color: #111827;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+}
+
+.all-confirm-delete-btn {
+  color: #ffffff;
+  background-color: #dc2626;
+  border: none;
+}
+
+.all-cancel-btn:disabled,
+.all-confirm-delete-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

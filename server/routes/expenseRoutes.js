@@ -57,7 +57,9 @@ router.post("/", async (req, res) => {
 // ------------------------------------------
 router.get("/", async (req, res) => {
   try {
-    const expenses = await Expense.find({ user: req.userId }).sort({ date: -1 });
+    const expenses = await Expense.find({ user: req.userId }).sort({
+      date: -1,
+    });
     res.json(expenses);
   } catch (error) {
     console.log("List expenses error:", error.message);
@@ -89,7 +91,7 @@ router.put("/:id", async (req, res) => {
     const expense = await Expense.findOneAndUpdate(
       { _id: id, user: req.userId },
       updates,
-      { new: true, runValidators: true }
+      { new: true, runValidators: true },
     );
 
     if (!expense) {
@@ -118,7 +120,10 @@ router.delete("/:id", async (req, res) => {
       return res.status(404).json({ message: "Expense not found" });
     }
 
-    const expense = await Expense.findOneAndDelete({ _id: id, user: req.userId });
+    const expense = await Expense.findOneAndDelete({
+      _id: id,
+      user: req.userId,
+    });
 
     if (!expense) {
       return res.status(404).json({ message: "Expense not found" });
@@ -127,6 +132,42 @@ router.delete("/:id", async (req, res) => {
     res.json({ message: "Expense deleted" });
   } catch (error) {
     console.log("Delete expense error:", error.message);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// ------------------------------------------
+// DELETE /api/expenses
+// Delete many expenses at once.
+// The user sends: { "ids": ["id1", "id2", ...] }
+// ------------------------------------------
+router.delete("/", async (req, res) => {
+  try {
+    const { ids } = req.body;
+
+    // Check 1: we need a list with at least one id
+    if (!Array.isArray(ids) || ids.length === 0) {
+      return res.status(400).json({ message: "Send a list of expense ids" });
+    }
+
+    // Keep only valid ids, so one bad id cannot break the whole request
+    const validIds = ids.filter((id) => mongoose.isValidObjectId(id));
+    if (validIds.length === 0) {
+      return res.status(400).json({ message: "No valid expense ids" });
+    }
+
+    // Match the ids AND the owner, so users cannot delete other people's expenses
+    const result = await Expense.deleteMany({
+      _id: { $in: validIds },
+      user: req.userId,
+    });
+
+    res.json({
+      message: "Expenses deleted",
+      deletedCount: result.deletedCount,
+    });
+  } catch (error) {
+    console.log("Bulk delete error:", error.message);
     res.status(500).json({ message: "Server error" });
   }
 });
