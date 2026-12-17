@@ -1,18 +1,22 @@
-// One place for all calls to our backend.
 import axios from "axios";
 
-const api = axios.create({ baseURL: "http://localhost:5000/api" });
+// The address of the backend.
+// On the live site it comes from the VITE_API_URL setting (we add it on Vercel later).
+// On your laptop that setting does not exist, so it uses localhost.
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+});
 
-// Before every request, add the saved login token (if there is one)
+// Before every request: add the saved login token, if there is one
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
 
-// Runs on every reply from the backend.
-// If the backend says 401 (token missing or expired), forget the old token
-// and send the user to the login page.
+// After every reply: if the token is missing or expired (401),
+// forget it and go to the login page.
+// The login and register pages are skipped, so a wrong password does not reload them.
 api.interceptors.response.use(
   (response) => response,
   (error) => {

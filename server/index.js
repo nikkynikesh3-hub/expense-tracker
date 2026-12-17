@@ -18,7 +18,9 @@ const expenseRoutes = require("./routes/expenseRoutes");
 const app = express();
 
 // Middleware: runs on every request
-app.use(cors()); // lets the React app (another address) call this server
+// CLIENT_URL is the address of the live frontend (set on Render later).
+// If it is not set (on your laptop), every address is allowed.
+app.use(cors({ origin: process.env.CLIENT_URL || true }));
 app.use(express.json()); // lets the server read JSON sent by the user
 
 // Test route: opening http://localhost:5000 shows this message
